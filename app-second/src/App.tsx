@@ -20,6 +20,7 @@ function App() {
     
     return (
       <Route key={route.name} element={RouteEleMent(route)} path={route.path}>
+        {/* 递归 */}
         {RouteList(route.children ?? [])}
       </Route>
     );

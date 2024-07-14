@@ -24,20 +24,25 @@ function render(props: QiankunProps) {
   )
   return root
 }
-renderWithQiankun({
-  mount(props) {
-    root = render(props)
-  },
-  bootstrap() {
-    console.log('bootstrap')
-  },
-  unmount(props) {
-    root?.unmount()
-  },
-  update(props) {
-  },
-})
+
+const initQianKun = () => {
+  renderWithQiankun({
+    mount(props) {
+      root = render(props)
+    },
+    bootstrap() {
+      console.log('bootstrap')
+    },
+    unmount(props) {
+      root?.unmount()
+    },
+    update(props) {
+    },
+  })
+}
 
 if (!qiankunWindow.__POWERED_BY_QIANKUN__) {
   root = render({})
+} else {
+  initQianKun();
 }

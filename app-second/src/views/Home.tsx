@@ -1,7 +1,7 @@
 function Home() {
   return (
     <div>
-       子应用2
+       子应用22
     </div>
   );
 }
